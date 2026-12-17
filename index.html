@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content="Uma experiência de desktop interativa que roda direto no navegador." />
+    <link rel="icon" href="data:," />
+    <title>Windows 12 — Desktop Web</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="desktop" id="desktop" aria-label="Desktop web">
+      <div class="desktop-icons" aria-label="Aplicativos">
+        <button class="desktop-icon" data-open="explorer"><span>📁</span><small>Explorador</small></button>
+        <button class="desktop-icon" data-open="browser"><span>🌐</span><small>Navegador</small></button>
+        <button class="desktop-icon" data-open="notes"><span>📝</span><small>Bloco de notas</small></button>
+        <button class="desktop-icon" data-open="calculator"><span>🧮</span><small>Calculadora</small></button>
+      </div>
+
+      <section class="welcome-card" aria-label="Boas-vindas">
+        <div class="welcome-mark">✦</div>
+        <p class="eyebrow">UMA NOVA EXPERIÊNCIA</p>
+        <h1>Seu espaço.<br /><span>Do seu jeito.</span></h1>
+        <p class="welcome-copy">Um desktop interativo, direto no navegador.</p>
+        <button class="primary-button" data-open="explorer">Explorar agora <span aria-hidden="true">→</span></button>
+      </section>
+
+      <div class="windows-layer" id="windows-layer"></div>
+      <div class="start-menu panel" id="start-menu" hidden>
+        <label class="start-search"><span aria-hidden="true">⌕</span><input id="app-search" type="search" placeholder="Pesquisar aplicativos" autocomplete="off" /></label>
+        <div class="start-heading"><strong>Fixados</strong><span>Todos os aplicativos</span></div>
+        <div class="pinned-apps" id="pinned-apps"></div>
+        <div class="start-footer"><span>◉ &nbsp; Usuário</span><button id="power-button" aria-label="Desligar">⏻</button></div>
+      </div>
+      <div class="quick-panel panel" id="quick-panel" hidden>
+        <div class="quick-heading"><strong>Configurações rápidas</strong><button class="icon-button" data-close-panel aria-label="Fechar">×</button></div>
+        <div class="quick-toggles">
+          <button class="quick-toggle active" id="wifi-toggle">◉<span>Wi-Fi</span></button>
+          <button class="quick-toggle active" id="bluetooth-toggle">ᛒ<span>Bluetooth</span></button>
+          <button class="quick-toggle" id="focus-toggle">☾<span>Foco</span></button>
+          <button class="quick-toggle" id="theme-toggle">◐<span>Tema</span></button>
+        </div>
+        <label class="slider-label">Brilho <input type="range" min="30" max="100" value="85" id="brightness-slider" /></label>
+        <label class="slider-label">Volume <input type="range" min="0" max="100" value="65" id="volume-slider" /></label>
+        <p class="quick-date" id="quick-date"></p>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <footer class="taskbar">
+        <div class="taskbar-left"><button class="weather" id="weather-button" title="Informações do dia"><span>☀️</span><span><b>24°</b><small>Ensolarado</small></span></button></div>
+        <nav class="taskbar-center" aria-label="Barra de tarefas">
+          <button class="taskbar-button start-button" id="start-button" aria-label="Iniciar"><span class="window-logo"><i></i><i></i><i></i><i></i></span></button>
+          <button class="taskbar-button" data-open="browser" aria-label="Navegador">🌐</button>
+          <button class="taskbar-button" data-open="explorer" aria-label="Explorador de arquivos">📁</button>
+          <button class="taskbar-button" data-open="notes" aria-label="Bloco de notas">📝</button>
+          <button class="taskbar-button" data-open="calculator" aria-label="Calculadora">🧮</button>
+        </nav>
+        <div class="taskbar-right">
+          <button class="tray-button" id="quick-button" aria-label="Configurações rápidas">⌃ &nbsp; ◉ &nbsp; ◖</button>
+          <button class="clock-button" id="clock-button" aria-label="Data e hora"><span id="clock-time"></span><small id="clock-date"></small></button>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

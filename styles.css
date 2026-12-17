@@ -1,0 +1,157 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --glass: rgba(18, 24, 42, .78);
+  --line: rgba(255, 255, 255, .13);
+  --muted: #a6b0c5;
+  --accent: #9c8cff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow: hidden; background: #10182b; }
+button, input, textarea { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+.desktop {
+  position: relative; width: 100vw; height: 100vh; min-height: 480px; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 41%, rgba(108, 91, 214, .55), transparent 38%),
+    radial-gradient(ellipse at 23% 76%, rgba(35, 136, 190, .34), transparent 38%),
+    radial-gradient(ellipse at 86% 89%, rgba(207, 89, 154, .22), transparent 34%),
+    linear-gradient(135deg, #121a31 0%, #152744 50%, #111729 100%);
+  transition: filter .2s ease;
+}
+.desktop.light-mode {
+  background:
+    radial-gradient(ellipse at 70% 41%, rgba(108, 91, 214, .18), transparent 38%),
+    radial-gradient(ellipse at 23% 76%, rgba(35, 136, 190, .16), transparent 38%),
+    linear-gradient(135deg, #dce5f6 0%, #cbd9ed 50%, #e8eaf4 100%);
+}
+.desktop.light-mode .taskbar { background: rgba(235,240,250,.8); color: #20283a; border-color: rgba(40,50,70,.15); }
+.desktop.light-mode .weather small, .desktop.light-mode .clock-button small { color: #4b5569; }
+.desktop.light-mode .desktop-icon { color: #1d273b; text-shadow: 0 1px 5px #fff; }
+.desktop::before, .desktop::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; filter: blur(1px); }
+.desktop::before { width: 48vw; height: 48vw; min-width: 420px; min-height: 420px; right: 12%; top: 10%; border: 1px solid rgba(193, 184, 255, .15); box-shadow: 0 0 80px rgba(153, 133, 255, .1), inset 0 0 100px rgba(142, 128, 255, .08); }
+.desktop::after { width: 23vw; height: 23vw; right: 23%; top: 26%; background: radial-gradient(circle, rgba(151, 129, 255, .22), transparent 68%); }
+.desktop-icons { position: absolute; z-index: 1; top: 28px; left: 24px; display: grid; gap: 12px; }
+.desktop-icon { width: 84px; min-height: 84px; display: grid; justify-items: center; align-content: center; gap: 6px; border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; text-shadow: 0 1px 5px #111827; }
+.desktop-icon:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.13); }
+.desktop-icon span { font-size: 30px; filter: drop-shadow(0 5px 8px #11182766); }
+.desktop-icon small { font-size: 11px; }
+.welcome-card { position: absolute; z-index: 1; top: 50%; left: 54%; width: min(390px, calc(100vw - 48px)); transform: translate(-50%,-52%); padding: 34px 38px; border: 1px solid rgba(255,255,255,.13); border-radius: 24px; background: linear-gradient(140deg, rgba(255,255,255,.1), rgba(255,255,255,.035)); box-shadow: 0 28px 80px rgba(3,8,22,.24); backdrop-filter: blur(18px); }
+.welcome-mark { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 27px; border-radius: 13px; color: #ddd6fe; background: linear-gradient(135deg, #806cff, #41b6dd); font-size: 24px; }
+.eyebrow { color: #bfb4ff; font-size: 10px; letter-spacing: .19em; font-weight: 700; }
+h1 { margin: 13px 0 10px; font: 800 38px/1.12 "Segoe UI", system-ui, sans-serif; letter-spacing: -.05em; }
+h1 span { color: #bcb2ff; }
+.welcome-copy { color: #c1c9d8; font-size: 13px; margin-bottom: 24px; }
+.primary-button { display: flex; align-items: center; justify-content: space-between; min-width: 164px; padding: 12px 15px; border: 0; border-radius: 10px; background: #a496ff; color: #17152a; font-size: 12px; font-weight: 700; cursor: pointer; }
+.primary-button:hover { background: #c1b6ff; }
+.windows-layer { position: absolute; inset: 0 0 54px; z-index: 3; pointer-events: none; }
+.window { position: absolute; top: 50%; left: 50%; width: min(720px, calc(100vw - 32px)); height: min(500px, calc(100vh - 100px)); min-height: 260px; transform: translate(-50%,-50%); overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.2); border-radius: 13px; background: rgba(245,247,252,.96); color: #202536; box-shadow: 0 24px 90px rgba(0,0,0,.4); pointer-events: auto; }
+.window.active { box-shadow: 0 28px 100px rgba(0,0,0,.48); }
+.window-titlebar { height: 44px; flex: 0 0 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 15px; background: rgba(255,255,255,.75); border-bottom: 1px solid #e8eaf0; cursor: grab; user-select: none; }
+.window-title { display: flex; gap: 9px; align-items: center; font-size: 12px; font-weight: 600; }
+.window-controls { display: flex; gap: 2px; }
+.window-controls button { width: 37px; height: 31px; border: 0; border-radius: 6px; background: transparent; color: #52596b; cursor: pointer; }
+.window-controls button:hover { background: #e8eaf0; }
+.window-controls .close-window:hover { color: white; background: #e34f65; }
+.window-content { flex: 1; min-height: 0; overflow: auto; }
+.explorer-toolbar { padding: 15px 19px; border-bottom: 1px solid #e9ebf1; }
+.crumbs { color: #71798b; font-size: 12px; }
+.explorer-body { display: flex; height: calc(100% - 48px); min-height: 210px; }
+.explorer-sidebar { width: 170px; padding: 14px 10px; border-right: 1px solid #eceef3; }
+.explorer-sidebar button { width: 100%; padding: 10px; text-align: left; border: 0; border-radius: 6px; background: transparent; color: #444b5d; font-size: 12px; cursor: pointer; }
+.explorer-sidebar button:hover, .explorer-sidebar button.selected { background: #eeecff; color: #5e4dcb; }
+.file-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); align-content: start; gap: 12px; padding: 20px; }
+.file-card { display: grid; justify-items: center; gap: 8px; padding: 13px 4px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #424a5b; cursor: pointer; }
+.file-card:hover { border-color: #e1dcff; background: #f4f2ff; }
+.file-card span { font-size: 30px; }
+.file-card small { font-size: 11px; }
+.browser-content { display: flex; flex-direction: column; height: 100%; background: #f7f8fb; }
+.browser-bar { display: flex; gap: 9px; padding: 12px 15px; border-bottom: 1px solid #e4e6ed; }
+.browser-bar input { flex: 1; min-width: 0; padding: 9px 13px; border: 1px solid #e2e4ec; border-radius: 20px; background: white; color: #33394b; font-size: 12px; }
+.browser-bar button { border: 0; border-radius: 20px; padding: 0 15px; background: #7562df; color: white; font-size: 12px; cursor: pointer; }
+.browser-home { flex: 1; display: grid; align-content: center; justify-items: center; padding: 25px; text-align: center; }
+.browser-logo { font-size: 42px; }
+.browser-home h2 { margin: 10px 0 4px; color: #252a3b; font: 700 22px "Segoe UI", system-ui, sans-serif; }
+.browser-home p { max-width: 370px; color: #777e8f; font-size: 12px; }
+.web-links { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; margin-top: 15px; }
+.web-links button { padding: 9px 13px; border: 1px solid #e0e2e9; border-radius: 18px; background: white; color: #555d70; font-size: 11px; cursor: pointer; }
+.web-links button:hover { border-color: #a99cff; }
+.notes-area { width: 100%; height: 100%; min-height: 200px; resize: none; padding: 22px; border: 0; outline: 0; color: #34394a; background: #fffef9; font: 14px/1.7 "Segoe UI", system-ui, sans-serif; }
+.calc { width: min(340px,100%); margin: 0 auto; padding: 20px; }
+.calc-display { width: 100%; height: 72px; margin-bottom: 13px; padding: 10px; text-align: right; border: 1px solid #e4e6ed; border-radius: 9px; background: #f8f9fc; color: #272b39; font-size: 29px; }
+.calc-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.calc-grid button { min-height: 48px; border: 1px solid #eaebf0; border-radius: 8px; background: #f8f9fc; color: #34394a; cursor: pointer; }
+.calc-grid button:hover { background: #eeecff; }
+.calc-grid .operator { color: #6856d3; background: #f1efff; }
+.calc-grid .equals { color: white; background: #7866e4; }
+.settings-content { padding: 24px; color: #34394a; }
+.settings-content h2 { margin: 0 0 6px; font: 700 22px "Segoe UI", system-ui, sans-serif; }
+.settings-content p { color: #737b8c; font-size: 12px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #eceef3; font-size: 13px; }
+.setting-row input[type="checkbox"] { accent-color: #7866e4; width: 17px; height: 17px; }
+.panel { position: absolute; z-index: 6; bottom: 64px; border: 1px solid rgba(255,255,255,.14); border-radius: 15px; background: rgba(28,34,52,.9); box-shadow: 0 15px 50px #090d1c66; backdrop-filter: blur(24px); }
+.start-menu { left: 50%; width: min(410px, calc(100vw - 24px)); padding: 18px; transform: translateX(-50%); }
+[hidden] { display: none !important; }
+.start-search { display: flex; gap: 9px; align-items: center; padding: 10px 13px; border: 1px solid rgba(255,255,255,.17); border-radius: 8px; background: rgba(255,255,255,.1); color: #c4b5fd; }
+.start-search input { width: 100%; border: 0; outline: 0; color: white; background: transparent; font-size: 12px; }
+.start-search input::placeholder { color: #a6adc0; }
+.start-heading { display: flex; justify-content: space-between; margin: 22px 4px 11px; font-size: 11px; }
+.start-heading span { color: #b0b7c8; }
+.pinned-apps { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; }
+.pinned-app { display: grid; justify-items: center; gap: 7px; padding: 11px 2px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.pinned-app:hover { background: rgba(255,255,255,.1); }
+.pinned-app span { font-size: 24px; }
+.pinned-app small { font-size: 10px; }
+.start-footer { display: flex; justify-content: space-between; align-items: center; margin: 16px -18px -18px; padding: 12px 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; }
+.start-footer button, .icon-button { border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.start-footer button { padding: 5px 8px; }
+.start-footer button:hover, .icon-button:hover { background: rgba(255,255,255,.12); }
+.quick-panel { right: 12px; width: min(340px, calc(100vw - 24px)); padding: 17px; color: white; }
+.quick-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 12px; }
+.icon-button { color: white; font-size: 20px; }
+.quick-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quick-toggle { display: flex; gap: 12px; align-items: center; padding: 11px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.07); color: #c5ccdb; font-size: 14px; cursor: pointer; }
+.quick-toggle span { font-size: 11px; }
+.quick-toggle.active { background: #7060d3; border-color: #8e80e8; color: white; }
+.slider-label { display: grid; gap: 8px; margin-top: 18px; color: #c5ccdb; font-size: 11px; }
+.slider-label input { width: 100%; accent-color: #a99aff; }
+.quick-date { margin: 18px 0 0; color: #aeb7c9; font-size: 11px; }
+.taskbar { position: absolute; z-index: 8; right: 0; bottom: 0; left: 0; height: 54px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 12px; border-top: 1px solid rgba(255,255,255,.14); background: rgba(18,23,39,.72); backdrop-filter: blur(24px); }
+.taskbar-left, .taskbar-right, .taskbar-center { display: flex; align-items: center; }
+.taskbar-center { gap: 5px; }
+.taskbar-right { justify-content: flex-end; gap: 7px; }
+.taskbar-button, .tray-button, .clock-button, .weather { border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.taskbar-button { display: grid; place-items: center; width: 40px; height: 40px; font-size: 19px; }
+.taskbar-button:hover, .tray-button:hover, .clock-button:hover, .weather:hover { background: rgba(255,255,255,.12); }
+.window-logo { display: grid; grid-template-columns: 8px 8px; gap: 2px; transform: skewY(-8deg); }
+.window-logo i { width: 8px; height: 8px; background: #b9b0ff; border-radius: 1px; }
+.weather { display: flex; align-items: center; gap: 8px; padding: 5px 8px; text-align: left; }
+.weather > span:first-child { font-size: 19px; }
+.weather b, .weather small, .clock-button span, .clock-button small { display: block; }
+.weather b { font-size: 11px; font-weight: 600; }
+.weather small { margin-top: 2px; color: #c0c6d5; font-size: 9px; }
+.tray-button { padding: 8px; font-size: 11px; }
+.clock-button { padding: 5px 8px; text-align: right; }
+.clock-button span { font-size: 11px; }
+.clock-button small { margin-top: 2px; color: #c0c6d5; font-size: 9px; }
+.toast { position: absolute; z-index: 10; top: 18px; left: 50%; padding: 11px 17px; transform: translate(-50%,-20px); border: 1px solid var(--line); border-radius: 9px; background: var(--glass); opacity: 0; pointer-events: none; transition: .2s ease; font-size: 12px; }
+.toast.show { transform: translate(-50%,0); opacity: 1; }
+.desktop.focus-mode { filter: saturate(.35); }
+@media (max-width: 640px) {
+  .desktop-icons { top: 14px; left: 12px; grid-template-columns: repeat(2,76px); gap: 6px; }
+  .desktop-icon { min-height: 70px; }
+  .welcome-card { left: 50%; top: 53%; padding: 25px; }
+  h1 { font-size: 32px; }
+  .taskbar { grid-template-columns: 1fr auto 1fr; padding: 0 5px; }
+  .weather small, .weather b { display: none; }
+  .weather { padding: 5px; }
+  .taskbar-button { width: 35px; }
+  .tray-button { font-size: 10px; }
+  .window { width: calc(100vw - 16px); height: min(480px, calc(100vh - 76px)); }
+  .explorer-sidebar { width: 126px; }
+}
+@media (prefers-reduced-motion: reduce), .reduce-motion * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
